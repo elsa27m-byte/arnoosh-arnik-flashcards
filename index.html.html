@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>یادگیری زبان انگلیسی برای آرنوش و آرنیک</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fa: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+                        en: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #fff1f2 0%, #f0f9ff 50%, #ecfdf5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 3D Flip Card Styles */
+        .perspective {
+            perspective: 1200px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.9rem;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.12), 0 0 0 6px #ffffff;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Soft dashed inner frame matching printed cards */
+        .dashed-frame {
+            border: 3px dashed rgba(255, 255, 255, 0.92);
+            border-radius: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.85rem;
+            position: relative;
+        }
+
+        /* Visual Stage */
+        .svg-stage {
+            width: 100%;
+            max-width: 230px;
+            height: 145px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .svg-stage svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.08));
+        }
+
+        /* Playful Emoji Visual Composition */
+        .emoji-badge-stage {
+            width: 122px;
+            height: 122px;
+            border-radius: 2rem;
+            background: rgba(255, 255, 255, 0.92);
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.1), inset 0 -4px 0 rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            line-height: 1;
+            margin: 0 auto;
+        }
+
+        .highlight-word {
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 0 6px;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        /* Button Press Feedback */
+        .btn-press {
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.94);
+        }
+
+        /* Hide scrollbars */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Toast notification */
+        #toast {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col items-center pb-4">
+
+    <!-- Persistent Sticky Pastel Header Bar (Visible across ALL views, tabs & states) -->
+    <div id="global-sticky-header" class="sticky top-0 z-40 w-full bg-gradient-to-l from-pink-100/95 via-white/95 to-sky-100/95 backdrop-blur-md border-b-2 border-pink-200/80 shadow-sm mb-3">
+        <div class="max-w-2xl mx-auto px-3 py-2.5 flex items-center justify-center gap-2 text-center">
+            <span class="text-lg sm:text-xl shrink-0" aria-hidden="true">🎀</span>
+            <h1 class="text-sm sm:text-lg md:text-xl font-extrabold bg-gradient-to-l from-pink-600 via-purple-600 to-teal-600 bg-clip-text text-transparent leading-snug">
+                یادگیری زبان انگلیسی برای آرنوش و آرنیک
+            </h1>
+            <span class="text-lg sm:text-xl shrink-0" aria-hidden="true">🦖</span>
+        </div>
+    </div>
+
+    <!-- Header Controls & Search -->
+    <header class="w-full max-w-2xl text-center mb-3 px-3">
+        <!-- Quick Actions Row: Shuffle, Speed Toggle, Starred Filter -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5">
+            <button id="shuffle-btn" type="button" class="btn-press bg-amber-100 hover:bg-amber-200 text-amber-800 border-2 border-amber-300 font-bold px-3.5 py-1.5 rounded-2xl shadow-sm flex items-center gap-1.5 text-xs sm:text-sm">
+                <span>🔀</span>
+                <span>تصادفی</span>
+            </button>
+            <button id="speed-toggle-btn" type="button" class="btn-press bg-white hover:bg-sky-50 text-sky-700 border-2 border-sky-200 font-bold px-3.5 py-1.5 rounded-2xl shadow-sm flex items-center gap-1.5 text-xs sm:text-sm">
+                <span id="speed-icon">🔊</span>
+                <span id="speed-label">سرعت: عادی</span>
+            </button>
+            <button id="quick-fav-btn" type="button" class="btn-press bg-white hover:bg-amber-50 text-amber-600 border-2 border-amber-200 font-bold px-3.5 py-1.5 rounded-2xl shadow-sm flex items-center gap-1.5 text-xs sm:text-sm">
+                <span>⭐</span>
+                <span>ستاره‌دارها (<span id="fav-count-header">0</span>)</span>
+            </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="relative w-full max-w-md mx-auto">
+            <input id="search-input" type="search" placeholder="جستجو بر اساس واژه، معنی فارسی یا کد (مثل W055، W125)..."
+                   class="w-full bg-white/95 border-2 border-pink-200 focus:border-sky-400 focus:outline-none rounded-2xl py-2.5 pr-10 pl-4 text-xs sm:text-sm font-medium shadow-sm placeholder:text-slate-400">
+            <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base pointer-events-none">🔍</span>
+        </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <nav class="w-full max-w-2xl mb-3 px-3" aria-label="دسته‌بندی کارت‌ها">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 justify-start">
+            <button data-tab="all" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-purple-500 text-white border-purple-500">
+                📚 همه کارت‌ها (184)
+            </button>
+            <button data-tab="basics" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-slate-600 border-slate-200">
+                🏠 پایه، خانواده و خانه (36)
+            </button>
+            <button data-tab="body_food" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-slate-600 border-slate-200">
+                🍎 بدن، لباس و غذاها (30)
+            </button>
+            <button data-tab="animals_toys" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-slate-600 border-slate-200">
+                🐻 اسباب‌بازی، حیوانات و طبیعت (30)
+            </button>
+            <button data-tab="adj_colors" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-slate-600 border-slate-200">
+                🎨 صفت‌ها، رنگ‌ها و احساسات (24)
+            </button>
+            <button data-tab="positions" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-slate-600 border-slate-200">
+                📍 موقعیت‌ها و جهت‌ها (10)
+            </button>
+            <button data-tab="sentences" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-slate-600 border-slate-200">
+                💬 جملات و مکالمات مستقل (54)
+            </button>
+            <button data-tab="favorites" class="tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all bg-white text-amber-600 border-amber-200">
+                ⭐ ستاره‌دارها (<span id="fav-count-badge">0</span>)
+            </button>
+        </div>
+    </nav>
+
+    <!-- Progress Bar & Counter -->
+    <div class="w-full max-w-lg mb-3 px-4">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600 mb-1.5">
+            <span id="card-counter">کارت ۱ از ۱۸۴</span>
+            <span id="category-label" class="text-purple-600">همه کارت‌ها</span>
+        </div>
+        <div class="w-full h-3 bg-white/90 rounded-full overflow-hidden shadow-inner border border-slate-200/70">
+            <div id="progress-bar" class="h-full bg-gradient-to-l from-pink-400 via-amber-400 to-teal-400 rounded-full transition-all duration-300" style="width: 1%;"></div>
+        </div>
+    </div>
+
+    <!-- Flashcard Stage -->
+    <main class="w-full max-w-lg flex-1 flex flex-col items-center justify-center px-3">
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden w-full bg-white/90 rounded-3xl p-8 text-center shadow-lg border-4 border-amber-100 my-4">
+            <div class="text-5xl mb-3">🌟</div>
+            <h2 id="empty-title" class="text-lg font-bold text-slate-700 mb-2">کارتی پیدا نشد!</h2>
+            <p id="empty-desc" class="text-sm text-slate-500 mb-5 leading-relaxed">
+                روی ستاره بالای هر کارت بزنید تا برای مرور ذخیره شود یا عبارت جستجو را تغییر دهید.
+            </p>
+            <button onclick="resetFilters()" class="btn-press bg-sky-500 hover:bg-sky-600 text-white font-bold px-6 py-3 rounded-2xl shadow-md">
+                نمایش همه کارت‌ها (۱۸۴)
+            </button>
+        </div>
+
+        <!-- 3D Card Container -->
+        <div id="card-stage" class="perspective w-full h-[450px] sm:h-[470px] mb-4 select-none">
+            <div id="card-inner" class="card-inner" role="button" tabindex="0" aria-label="چرخش کارت برای مشاهده روی دیگر">
+
+                <!-- FRONT FACE -->
+                <div id="card-front" class="card-face bg-gradient-to-br from-sky-100 via-white to-blue-50 border-4 border-sky-300">
+                    <div class="dashed-frame">
+                        <!-- Top Row: ID Badge, Category Badge & Star -->
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="front-id-badge" class="text-[11px] font-en font-bold px-2.5 py-1 rounded-full bg-white/95 text-slate-700 shadow-sm border border-slate-200">
+                                    W001
+                                </span>
+                                <span id="front-cat-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/90 text-sky-700 shadow-sm">
+                                    پایه و خانه
+                                </span>
+                                <span id="front-fixed-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-300">
+                                    اصلاح‌شده ✓
+                                </span>
+                            </div>
+                            <button id="fav-btn-front" type="button" class="fav-toggle-btn btn-press shrink-0 w-10 h-10 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-xl transition-colors" aria-label="افزودن به علاقه‌مندی‌ها">
+                                🤍
+                            </button>
+                        </div>
+
+                        <!-- Center Visual & Word -->
+                        <div class="flex flex-col items-center justify-center text-center my-auto px-1">
+                            <div id="front-visual-container" class="svg-stage mb-2"></div>
+                            <h2 id="front-en" dir="ltr" class="font-en text-3xl sm:text-4xl font-bold tracking-wide text-slate-800 mb-1 leading-tight">
+                                HELLO
+                            </h2>
+                            <p id="front-fa" class="text-lg sm:text-xl font-extrabold text-pink-600">
+                                سلام
+                            </p>
+                        </div>
+
+                        <!-- Audio Buttons -->
+                        <div class="flex items-center justify-center gap-2.5 pt-1">
+                            <button id="speak-front-normal" type="button" class="btn-press flex-1 max-w-[175px] flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white font-bold py-2.5 px-3 rounded-2xl shadow-md text-sm">
+                                <span>🔊</span>
+                                <span>پخش تلفظ</span>
+                            </button>
+                            <button id="speak-front-slow" type="button" class="btn-press flex items-center justify-center gap-1 bg-white hover:bg-amber-50 text-amber-600 border-2 border-amber-300 font-bold py-2.5 px-3.5 rounded-2xl shadow-sm text-sm">
+                                <span>🐢</span>
+                                <span>آهسته</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BACK FACE -->
+                <div id="card-back" class="card-face card-back bg-gradient-to-br from-emerald-100 via-white to-amber-50 border-4 border-emerald-300">
+                    <div class="dashed-frame">
+                        <!-- Top Row: Character & Star -->
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <span id="back-id-badge" class="text-[11px] font-en font-bold px-2.5 py-1 rounded-full bg-white/95 text-slate-700 shadow-sm border border-slate-200">
+                                    W001
+                                </span>
+                                <span id="back-character" class="text-xs font-bold px-3 py-1 rounded-full bg-white/90 text-emerald-700 shadow-sm flex items-center gap-1">
+                                    <span id="char-emoji">👧</span>
+                                    <span id="char-name">آرنوش</span>
+                                </span>
+                            </div>
+                            <button id="fav-btn-back" type="button" class="fav-toggle-btn btn-press shrink-0 w-10 h-10 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-xl transition-colors" aria-label="افزودن به علاقه‌مندی‌ها">
+                                🤍
+                            </button>
+                        </div>
+
+                        <!-- Center Visual & Example Sentence / Tip -->
+                        <div class="flex flex-col items-center justify-center text-center my-auto px-1">
+                            <div id="back-visual-container" class="svg-stage mb-2"></div>
+                            <p id="back-title-hint" class="hidden text-[11px] font-bold text-amber-700 bg-amber-100 px-3 py-0.5 rounded-full mb-1.5">
+                                نکته تمرین و مکالمه
+                            </p>
+                            <p id="back-sentence-en" dir="ltr" class="font-en text-xl sm:text-2xl font-bold text-slate-800 mb-2 leading-snug">
+                                Hello, how are you?
+                            </p>
+                            <p id="back-sentence-fa" class="text-sm sm:text-base font-bold text-emerald-800 bg-white/85 px-4 py-1.5 rounded-2xl shadow-sm">
+                                سلام، حال تو چطور است؟
+                            </p>
+                        </div>
+
+                        <!-- Audio Buttons for Sentence -->
+                        <div class="flex items-center justify-center gap-2.5 pt-1">
+                            <button id="speak-back-normal" type="button" class="btn-press flex-1 max-w-[175px] flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 px-3 rounded-2xl shadow-md text-sm">
+                                <span>🔊</span>
+                                <span>خواندن جمله</span>
+                            </button>
+                            <button id="speak-back-slow" type="button" class="btn-press flex items-center justify-center gap-1 bg-white hover:bg-amber-50 text-amber-600 border-2 border-amber-300 font-bold py-2.5 px-3.5 rounded-2xl shadow-sm text-sm">
+                                <span>🐢</span>
+                                <span>آهسته</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="w-full grid grid-cols-3 gap-3 mb-3">
+            <button id="prev-btn" type="button" class="btn-press bg-white hover:bg-pink-50 text-slate-700 border-2 border-slate-200 font-bold py-3 rounded-2xl shadow-sm flex items-center justify-center gap-1.5 text-sm sm:text-base">
+                <span>➡️</span>
+                <span>قبلی</span>
+            </button>
+            <button id="flip-btn" type="button" class="btn-press bg-gradient-to-l from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 rounded-2xl shadow-md flex items-center justify-center gap-1.5 text-sm sm:text-base">
+                <span>🔄</span>
+                <span>برگردان</span>
+            </button>
+            <button id="next-btn" type="button" class="btn-press bg-white hover:bg-teal-50 text-slate-700 border-2 border-slate-200 font-bold py-3 rounded-2xl shadow-sm flex items-center justify-center gap-1.5 text-sm sm:text-base">
+                <span>بعدی</span>
+                <span>⬅️</span>
+            </button>
+        </div>
+
+        <p class="text-[11px] text-slate-500 text-center">
+            میانبر کیبورد: کلیدهای جهت‌نما (بعدی/قبلی) و کلید فاصله (Space) برای چرخاندن کارت
+        </p>
+    </main>
+
+    <!-- Toast Message -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none translate-y-3 z-50">
+        پیام
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. Custom Inline SVG Mini-Scenes (Spatial & Key Concepts)
+        // ============================================================
+        const SVGS = {
+            inBox: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="144" rx="80" ry="10" fill="#cbd5e1" opacity="0.55"/>
+                <polygon points="58,68 182,68 172,118 68,118" fill="#92400e"/>
+                <polygon points="58,68 42,46 112,46 118,68" fill="#d97706" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="182,68 198,46 128,46 122,68" fill="#d97706" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+                <g transform="translate(0, -4)">
+                    <circle cx="98" cy="40" r="10" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                    <circle cx="98" cy="40" r="5" fill="#fde68a"/>
+                    <circle cx="142" cy="40" r="10" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                    <circle cx="142" cy="40" r="5" fill="#fde68a"/>
+                    <circle cx="120" cy="58" r="24" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                    <ellipse cx="120" cy="65" rx="10" ry="8" fill="#fef3c7"/>
+                    <circle cx="120" cy="62" r="3" fill="#451a03"/>
+                    <path d="M115 68 Q120 72 125 68" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <circle cx="111" cy="53" r="3" fill="#1e293b"/>
+                    <circle cx="129" cy="53" r="3" fill="#1e293b"/>
+                    <ellipse cx="94" cy="86" rx="9" ry="11" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                    <ellipse cx="146" cy="86" rx="9" ry="11" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                </g>
+                <rect x="58" y="80" width="124" height="62" rx="6" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+                <polygon points="58,80 46,98 116,98 120,80" fill="#fbbf24" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+                <polygon points="182,80 194,98 124,98 120,80" fill="#fbbf24" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M120 10 L120 28 M113 21 L120 28 L127 21" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="94" y="109" width="52" height="22" rx="6" fill="#fff" opacity="0.9"/>
+                <text x="120" y="124" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#0284c7">IN 📦</text>
+            </svg>`,
+
+            outBox: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="10" y="112" width="220" height="40" rx="18" fill="#86efac"/>
+                <g transform="translate(-8, 12)">
+                    <polygon points="24,62 96,62 90,94 30,94" fill="#78350f"/>
+                    <polygon points="24,62 12,46 58,46 60,62" fill="#d97706" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+                    <polygon points="96,62 108,46 62,46 60,62" fill="#d97706" stroke="#78350f" stroke-width="2" stroke-linejoin="round"/>
+                    <rect x="24" y="70" width="72" height="52" rx="5" fill="#f59e0b" stroke="#78350f" stroke-width="2.5"/>
+                    <text x="60" y="100" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="700" fill="#78350f">EMPTY</text>
+                </g>
+                <path d="M98 76 Q118 60 136 76" stroke="#ea580c" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M128 77 L137 77 L134 68" stroke="#ea580c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <g transform="translate(54, 18)">
+                    <ellipse cx="120" cy="94" rx="22" ry="26" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                    <ellipse cx="120" cy="96" rx="13" ry="16" fill="#fef3c7"/>
+                    <ellipse cx="106" cy="118" rx="9" ry="7" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                    <ellipse cx="134" cy="118" rx="9" ry="7" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                    <circle cx="101" cy="40" r="9" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                    <circle cx="139" cy="40" r="9" fill="#b45309" stroke="#78350f" stroke-width="2.5"/>
+                    <circle cx="120" cy="56" r="21" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                    <ellipse cx="120" cy="62" rx="9" ry="7" fill="#fef3c7"/>
+                    <circle cx="120" cy="59" r="2.5" fill="#451a03"/>
+                    <circle cx="112" cy="52" r="2.8" fill="#1e293b"/>
+                    <circle cx="128" cy="52" r="2.8" fill="#1e293b"/>
+                    <path d="M115 65 Q120 68 125 65" stroke="#451a03" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                </g>
+            </svg>`,
+
+            onTable: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="145" rx="88" ry="8" fill="#cbd5e1" opacity="0.5"/>
+                <rect x="64" y="88" width="12" height="52" rx="4" fill="#92400e"/>
+                <rect x="164" y="88" width="12" height="52" rx="4" fill="#92400e"/>
+                <rect x="46" y="88" width="14" height="58" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <rect x="180" y="88" width="14" height="58" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <rect x="34" y="76" width="172" height="18" rx="6" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                <ellipse cx="120" cy="79" rx="22" ry="4" fill="#78350f" opacity="0.4"/>
+                <g transform="translate(120, 48)">
+                    <circle cx="0" cy="0" r="28" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+                    <path d="M0 -28 A28 28 0 0 1 28 0 L0 0 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M0 28 A28 28 0 0 1 -28 0 L0 0 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M0 -28 A28 28 0 0 0 -28 0 L0 0 Z" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="7" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                </g>
+                <path d="M168 38 L168 66 M161 59 L168 66 L175 59" stroke="#10b981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>`,
+
+            underTable: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="145" rx="88" ry="8" fill="#cbd5e1" opacity="0.5"/>
+                <rect x="64" y="64" width="12" height="74" rx="4" fill="#92400e"/>
+                <rect x="164" y="64" width="12" height="74" rx="4" fill="#92400e"/>
+                <g transform="translate(120, 118)">
+                    <ellipse cx="0" cy="26" rx="22" ry="5" fill="#64748b" opacity="0.35"/>
+                    <circle cx="0" cy="0" r="26" fill="#fef08a" stroke="#1e293b" stroke-width="2.5"/>
+                    <path d="M0 -26 A26 26 0 0 1 26 0 L0 0 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M0 26 A26 26 0 0 1 -26 0 L0 0 Z" fill="#0ea5e9" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M0 -26 A26 26 0 0 0 -26 0 L0 0 Z" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="6" fill="#fff" stroke="#1e293b" stroke-width="2"/>
+                </g>
+                <rect x="46" y="64" width="14" height="82" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <rect x="180" y="64" width="14" height="82" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+                <rect x="34" y="48" width="172" height="20" rx="6" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
+                <path d="M120 74 L120 88 M113 82 L120 89 L127 82" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>`,
+
+            lookUp: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(186, 30)">
+                    <circle cx="0" cy="0" r="16" fill="#fde047" stroke="#eab308" stroke-width="2.5"/>
+                    <path d="M0 -24 V-19 M0 19 V24 M-24 0 H-19 M19 0 H24" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+                </g>
+                <g transform="translate(132, 28)">
+                    <path d="M-12 2 Q0 -10 12 2 Q2 6 -12 2 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                    <circle cx="6" cy="0" r="1.8" fill="#0f172a"/>
+                </g>
+                <path d="M150 112 L150 56 M136 72 L150 56 L164 72" stroke="#0284c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <rect x="16" y="132" width="208" height="20" rx="10" fill="#86efac"/>
+                <g transform="translate(76, 56)">
+                    <rect x="-12" y="64" width="9" height="18" rx="4" fill="#3b82f6"/>
+                    <rect x="4" y="64" width="9" height="18" rx="4" fill="#3b82f6"/>
+                    <rect x="-18" y="32" width="36" height="36" rx="12" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                    <path d="M14 40 L34 12" stroke="#22c55e" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="-12" cy="0" r="8" fill="#78350f"/>
+                    <circle cx="0" cy="16" r="19" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-19 16 C-19 -6 19 -6 19 16 C12 4 -10 4 -19 16 Z" fill="#78350f"/>
+                    <circle cx="-5" cy="12" r="2.6" fill="#1e293b"/>
+                    <circle cx="8" cy="12" r="2.6" fill="#1e293b"/>
+                </g>
+            </svg>`,
+
+            lookDown: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="128" width="212" height="24" rx="12" fill="#86efac"/>
+                <path d="M150 38 L150 96 M136 80 L150 96 L164 80" stroke="#ec4899" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <g transform="translate(150, 122)">
+                    <line x1="0" y1="0" x2="0" y2="16" stroke="#16a34a" stroke-width="4"/>
+                    <circle cx="0" cy="-10" r="7" fill="#f43f5e"/>
+                    <circle cx="9" cy="-4" r="7" fill="#f43f5e"/>
+                    <circle cx="-9" cy="-4" r="7" fill="#f43f5e"/>
+                    <circle cx="0" cy="0" r="6" fill="#fde047"/>
+                </g>
+                <g transform="translate(78, 48)">
+                    <rect x="-11" y="68" width="8" height="16" rx="4" fill="#fed7aa"/>
+                    <rect x="4" y="68" width="8" height="16" rx="4" fill="#fed7aa"/>
+                    <path d="M-16 32 L16 32 L24 70 L-24 70 Z" fill="#f472b6" stroke="#db2777" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M14 40 L38 64" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M-21 16 C-24 44 -16 48 0 46 C16 48 24 44 21 16 Z" fill="#78350f"/>
+                    <circle cx="0" cy="18" r="19" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-19 16 C-19 -6 19 -6 19 16 C10 6 -10 6 -19 16 Z" fill="#78350f"/>
+                    <circle cx="-12" cy="4" r="6" fill="#f472b6"/>
+                    <circle cx="-4" cy="22" r="2.6" fill="#1e293b"/>
+                    <circle cx="9" cy="22" r="2.6" fill="#1e293b"/>
+                </g>
+            </svg>`,
+
+            behindChair: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="146" rx="88" ry="8" fill="#cbd5e1" opacity="0.55"/>
+                <g transform="translate(82, 42) rotate(-14)">
+                    <path d="M-20 12 C-24 42 -14 48 0 48 C14 48 24 42 20 12 Z" fill="#78350f"/>
+                    <rect x="-18" y="34" width="36" height="38" rx="10" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                    <circle cx="0" cy="18" r="21" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-21 15 C-21 -8 21 -8 21 15 C12 4 -12 4 -21 15 Z" fill="#78350f"/>
+                    <circle cx="-13" cy="2" r="6" fill="#f472b6"/>
+                    <circle cx="-7" cy="19" r="2.8" fill="#1e293b"/>
+                    <circle cx="6" cy="19" r="2.8" fill="#1e293b"/>
+                </g>
+                <g transform="translate(92, 54)">
+                    <rect x="8" y="76" width="10" height="16" rx="3" fill="#78350f"/>
+                    <rect x="86" y="76" width="10" height="16" rx="3" fill="#78350f"/>
+                    <rect x="6" y="0" width="92" height="58" rx="20" fill="#2dd4bf" stroke="#0f766e" stroke-width="3"/>
+                    <rect x="4" y="48" width="96" height="32" rx="12" fill="#14b8a6" stroke="#0f766e" stroke-width="3"/>
+                    <rect x="-4" y="34" width="22" height="44" rx="10" fill="#5eead4" stroke="#0f766e" stroke-width="3"/>
+                    <rect x="86" y="34" width="22" height="44" rx="10" fill="#5eead4" stroke="#0f766e" stroke-width="3"/>
+                </g>
+            </svg>`,
+
+            nextTo: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="90" rx="92" ry="62" fill="#fef3c7" opacity="0.65"/>
+                <rect x="14" y="132" width="212" height="20" rx="10" fill="#86efac"/>
+                <g transform="translate(86, 52)">
+                    <rect x="-11" y="66" width="8" height="16" rx="4" fill="#fed7aa"/>
+                    <rect x="4" y="66" width="8" height="16" rx="4" fill="#fed7aa"/>
+                    <path d="M-16 32 L16 32 L24 68 L-24 68 Z" fill="#f472b6" stroke="#db2777" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="0" cy="18" r="19" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-19 16 C-19 -6 19 -6 19 16 C10 6 -10 6 -19 16 Z" fill="#78350f"/>
+                    <circle cx="-12" cy="4" r="6" fill="#f472b6"/>
+                    <circle cx="-6" cy="19" r="2.6" fill="#1e293b"/>
+                    <circle cx="6" cy="19" r="2.6" fill="#1e293b"/>
+                </g>
+                <g transform="translate(154, 54)">
+                    <rect x="-12" y="64" width="9" height="18" rx="4" fill="#3b82f6"/>
+                    <rect x="4" y="64" width="9" height="18" rx="4" fill="#3b82f6"/>
+                    <rect x="-18" y="32" width="36" height="34" rx="12" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                    <circle cx="-11" cy="0" r="8" fill="#78350f"/>
+                    <circle cx="0" cy="16" r="19" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-19 16 C-19 -6 19 -6 19 16 C12 4 -10 4 -19 16 Z" fill="#78350f"/>
+                    <circle cx="-6" cy="17" r="2.6" fill="#1e293b"/>
+                    <circle cx="6" cy="17" r="2.6" fill="#1e293b"/>
+                </g>
+                <path d="M108 112 H132 M114 106 L108 112 L114 118 M126 106 L132 112 L126 118" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>`,
+
+            hereSpot: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="136" rx="56" ry="15" fill="#bae6fd" stroke="#0284c7" stroke-width="3" stroke-dasharray="8 5"/>
+                <g transform="translate(120, 48)">
+                    <rect x="-11" y="68" width="8" height="16" rx="4" fill="#fed7aa"/>
+                    <rect x="4" y="68" width="8" height="16" rx="4" fill="#fed7aa"/>
+                    <path d="M-16 32 L16 32 L24 70 L-24 70 Z" fill="#f472b6" stroke="#db2777" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="0" cy="18" r="19" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-19 16 C-19 -6 19 -6 19 16 C10 6 -10 6 -19 16 Z" fill="#78350f"/>
+                    <circle cx="-12" cy="4" r="6" fill="#f472b6"/>
+                    <circle cx="-6" cy="19" r="2.6" fill="#1e293b"/>
+                    <circle cx="6" cy="19" r="2.6" fill="#1e293b"/>
+                </g>
+                <path d="M120 8 L120 34 M109 23 L120 34 L131 23" stroke="#0284c7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>`,
+
+            thereTree: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="128" width="216" height="24" rx="12" fill="#86efac"/>
+                <path d="M84 114 Q130 92 178 106" stroke="#16a34a" stroke-width="3" stroke-dasharray="6 6" fill="none"/>
+                <path d="M98 76 L154 64 M142 58 L155 64 L146 75" stroke="#ec4899" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <g transform="translate(186, 46)">
+                    <rect x="-8" y="42" width="16" height="44" rx="4" fill="#92400e"/>
+                    <circle cx="0" cy="24" r="28" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+                    <circle cx="-18" cy="36" r="16" fill="#4ade80"/>
+                    <circle cx="18" cy="36" r="16" fill="#16a34a"/>
+                </g>
+                <g transform="translate(56, 54)">
+                    <rect x="-12" y="64" width="9" height="18" rx="4" fill="#3b82f6"/>
+                    <rect x="4" y="64" width="9" height="18" rx="4" fill="#3b82f6"/>
+                    <rect x="-18" y="32" width="36" height="34" rx="12" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+                    <path d="M14 42 L38 28" stroke="#22c55e" stroke-width="9" stroke-linecap="round"/>
+                    <circle cx="-11" cy="0" r="8" fill="#78350f"/>
+                    <circle cx="0" cy="16" r="19" fill="#fed7aa" stroke="#78350f" stroke-width="1.5"/>
+                    <path d="M-19 16 C-19 -6 19 -6 19 16 C12 4 -10 4 -19 16 Z" fill="#78350f"/>
+                </g>
+            </svg>`,
+
+            orangeFruit: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="86" r="52" fill="#f97316" stroke="#c2410c" stroke-width="4"/>
+                <ellipse cx="102" cy="64" rx="14" ry="8" transform="rotate(-30 102 64)" fill="#fdba74" opacity="0.7"/>
+                <path d="M120 34 Q124 18 134 14" stroke="#78350f" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <path d="M122 26 Q146 14 156 32 Q136 42 122 26 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+            </svg>`,
+
+            wetToy: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <path d="M78 46 H162 A20 20 0 0 0 162 12 A24 24 0 0 0 112 10 A18 18 0 0 0 78 46 Z" fill="#94a3b8"/>
+                <line x1="94" y1="54" x2="88" y2="72" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <line x1="120" y1="56" x2="114" y2="76" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <line x1="148" y1="54" x2="142" y2="72" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <ellipse cx="120" cy="142" rx="68" ry="11" fill="#7dd3fc"/>
+                <circle cx="120" cy="108" r="28" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+                <circle cx="100" cy="86" r="9" fill="#b45309"/>
+                <circle cx="140" cy="86" r="9" fill="#b45309"/>
+                <circle cx="110" cy="104" r="3" fill="#1e293b"/>
+                <circle cx="130" cy="104" r="3" fill="#1e293b"/>
+            </svg>`,
+
+            sadFace: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="120" cy="80" r="56" fill="#dbeafe" stroke="#3b82f6" stroke-width="4.5"/>
+                <circle cx="98" cy="70" r="7" fill="#1e293b"/><circle cx="142" cy="70" r="7" fill="#1e293b"/>
+                <path d="M90 112 Q120 88 150 112" stroke="#1e40af" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M148 80 Q158 98 148 104 Q138 98 148 80 Z" fill="#38bdf8"/>
+            </svg>`,
+
+            colorPalette: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="84" rx="76" ry="52" fill="#fde68a" stroke="#b45309" stroke-width="4"/>
+                <circle cx="80" cy="68" r="14" fill="#ef4444"/>
+                <circle cx="118" cy="52" r="14" fill="#3b82f6"/>
+                <circle cx="156" cy="68" r="14" fill="#22c55e"/>
+                <circle cx="152" cy="106" r="14" fill="#a855f7"/>
+                <circle cx="110" cy="112" r="14" fill="#ec4899"/>
+                <circle cx="76" cy="100" r="11" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
+            </svg>`
+        };
+
+        // ============================================================
+        // 2. COMPLETE 184-CARD DATASET (W001–W130 + 54 Sentences)
+        // ============================================================
+        const FLASHCARDS = [
+            // --- GROUP 1: BASICS, GREETINGS, FAMILY & HOME (W001–W036) ---
+            { id:'W001', cat:'basics', catFa:'پایه و خانه', en:'HELLO', fa:'سلام', emoji:'👋', sEn:'Hello, how are you?', sFa:'سلام، حال تو چطور است؟', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W002', cat:'basics', catFa:'پایه و خانه', en:'GOODBYE', fa:'خداحافظ', emoji:'🙋', sEn:'Goodbye, see you soon!', sFa:'خداحافظ، به زودی می‌بینمت!', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'W003', cat:'basics', catFa:'پایه و خانه', en:'YES', fa:'بله', emoji:'✅', sEn:'Yes, I like it.', sFa:'بله، دوستش دارم.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W004', cat:'basics', catFa:'پایه و خانه', en:'NO', fa:'نه', emoji:'❌', sEn:'No, thank you.', sFa:'نه، ممنونم.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W005', cat:'basics', catFa:'پایه و خانه', en:'PLEASE', fa:'لطفاً', emoji:'🙏', sEn:'Water, please.', sFa:'آب، لطفاً.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W006', cat:'basics', catFa:'پایه و خانه', en:'THANK YOU', fa:'ممنونم', emoji:'💖', sEn:'Thank you so much!', sFa:'خیلی ممنونم!', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'W007', cat:'basics', catFa:'پایه و خانه', en:'SORRY', fa:'ببخشید', emoji:'😔', sEn:'I am sorry.', sFa:'من معذرت می‌خواهم.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W008', cat:'basics', catFa:'پایه و خانه', en:'NAME', fa:'نام / اسم', emoji:'🏷️', sEn:'My name is Arnoosh.', sFa:'اسم من آرنوش است.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W009', cat:'basics', catFa:'پایه و خانه', en:'MOM', fa:'مامان', emoji:'👩', sEn:'I love my mom.', sFa:'من مامانم را دوست دارم.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W010', cat:'basics', catFa:'پایه و خانه', en:'DAD', fa:'بابا', emoji:'👨', sEn:'I love my dad.', sFa:'من بابام را دوست دارم.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W011', cat:'basics', catFa:'پایه و خانه', en:'SISTER', fa:'خواهر', emoji:'👧', sEn:'Arnoosh is my sister.', sFa:'آرنوش خواهر من است.', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'W012', cat:'basics', catFa:'پایه و خانه', en:'BROTHER', fa:'برادر', emoji:'👦', sEn:'Arnik is my brother.', sFa:'آرنیک برادر من است.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W013', cat:'basics', catFa:'پایه و خانه', en:'BABY', fa:'نوزاد', emoji:'👶', sEn:'The baby is sleeping.', sFa:'نوزاد خواب است.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W014', cat:'basics', catFa:'پایه و خانه', en:'FAMILY', fa:'خانواده', emoji:'👨‍👩‍👧‍👦', sEn:'I love my family.', sFa:'من خانواده‌ام را دوست دارم.', char:'آرنوش و آرنیک', ce:'👧👦', col:'purple' },
+            { id:'W015', cat:'basics', catFa:'پایه و خانه', en:'FRIEND', fa:'دوست', emoji:'🤝', sEn:'You are my best friend.', sFa:'تو بهترین دوست من هستی.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W016', cat:'basics', catFa:'پایه و خانه', en:'GIRL', fa:'دختر', emoji:'👧', sEn:'She is a happy girl.', sFa:'او یک دختر خوشحال است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W017', cat:'basics', catFa:'پایه و خانه', en:'BOY', fa:'پسر', emoji:'👦', sEn:'He is a good boy.', sFa:'او یک پسر خوب است.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W018', cat:'basics', catFa:'پایه و خانه', en:'HOME', fa:'خانه', emoji:'🏠', sEn:'This is my home.', sFa:'این خانه من است.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W019', cat:'basics', catFa:'پایه و خانه', en:'HOUSE', fa:'منزل', emoji:'🏡', sEn:'Our house is big.', sFa:'خانه ما بزرگ است.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W020', cat:'basics', catFa:'پایه و خانه', en:'ROOM', fa:'اتاق', emoji:'🛋️', sEn:'Clean your room.', sFa:'اتاقت را تمیز کن.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W021', cat:'basics', catFa:'پایه و خانه', en:'DOOR', fa:'در', emoji:'🚪', sEn:'Open the door.', sFa:'در را باز کن.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W022', cat:'basics', catFa:'پایه و خانه', en:'WINDOW', fa:'پنجره', emoji:'🪟', sEn:'Look out the window.', sFa:'از پنجره بیرون را نگاه کن.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W023', cat:'basics', catFa:'پایه و خانه', en:'BED', fa:'تخت', emoji:'🛏️', sEn:'Go to bed.', sFa:'به تختخواب برو.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'W024', cat:'basics', catFa:'پایه و خانه', en:'CHAIR', fa:'صندلی', emoji:'🪑', sEn:'Sit on the chair.', sFa:'روی صندلی بنشین.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W025', cat:'basics', catFa:'پایه و خانه', en:'TABLE', fa:'میز', emoji:'🪵', sEn:'The book is on the table.', sFa:'کتاب روی میز است.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W026', cat:'basics', catFa:'پایه و خانه', en:'SOFA', fa:'مبل', emoji:'🛋️', sEn:'Sit on the sofa.', sFa:'روی مبل بنشین.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W027', cat:'basics', catFa:'پایه و خانه', en:'BOX', fa:'جعبه', emoji:'📦', sEn:'Put it in the box.', sFa:'آن را داخل جعبه بگذار.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W028', cat:'basics', catFa:'پایه و خانه', en:'BOOK', fa:'کتاب', emoji:'📖', sEn:'Read this book.', sFa:'این کتاب را بخوان.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W029', cat:'basics', catFa:'پایه و خانه', en:'PEN', fa:'خودکار', emoji:'🖊️', sEn:'Give me the pen.', sFa:'خودکار را به من بده.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'W030', cat:'basics', catFa:'پایه و خانه', en:'PENCIL', fa:'مداد', emoji:'✏️', sEn:'Draw with a pencil.', sFa:'با مداد نقاشی کن.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W031', cat:'basics', catFa:'پایه و خانه', en:'BAG', fa:'کیف', emoji:'🎒', sEn:'This is my school bag.', sFa:'این کیف مدرسه من است.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W032', cat:'basics', catFa:'پایه و خانه', en:'SCHOOL', fa:'مدرسه', emoji:'🏫', sEn:'I love my school.', sFa:'من مدرسه‌ام را دوست دارم.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W033', cat:'basics', catFa:'پایه و خانه', en:'TEACHER', fa:'معلم', emoji:'👩‍🏫', sEn:'My teacher is kind.', sFa:'معلم من مهربان است.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W034', cat:'basics', catFa:'پایه و خانه', en:'CUP', fa:'فنجان / لیوان', emoji:'🥤', sEn:'Drink from the cup.', sFa:'از لیوان بنوش.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W035', cat:'basics', catFa:'پایه و خانه', en:'SPOON', fa:'قاشق', emoji:'🥄', sEn:'Use your spoon.', sFa:'از قاشقت استفاده کن.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W036', cat:'basics', catFa:'پایه و خانه', en:'PLATE', fa:'بشقاب', emoji:'🍽️', sEn:'Put the apple on the plate.', sFa:'سیب را روی بشقاب بگذار.', char:'آرنیک', ce:'👦', col:'emerald' },
+
+            // --- GROUP 2: BODY, CLOTHES & FOOD (W037–W066) ---
+            { id:'W037', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'SHIRT', fa:'پیراهن', emoji:'👕', sEn:'My shirt is green.', sFa:'پیراهن من سبز است.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W038', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'DRESS', fa:'لباس دخترانه', emoji:'👗', sEn:'My dress is pink.', sFa:'لباس من صورتی است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W039', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'SHOES', fa:'کفش‌ها', emoji:'👟', sEn:'Put on your shoes.', sFa:'کفش‌هایت را بپوش.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W040', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'SOCKS', fa:'جوراب‌ها', emoji:'🧦', sEn:'Wear your socks.', sFa:'جوراب‌هایت را بپوش.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W041', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'HAT', fa:'کلاه', emoji:'🧢', sEn:'Put on your hat.', sFa:'کلاهت را سرت بگذار.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W042', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'COAT', fa:'کت / کاپشن', emoji:'🧥', sEn:'Wear your coat outside.', sFa:'بیرون کاپشنت را بپوش.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W043', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'APPLE', fa:'سیب', emoji:'🍎', sEn:'I eat a red apple.', sFa:'من یک سیب قرمز می‌خورم.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W044', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'BANANA', fa:'موز', emoji:'🍌', sEn:'The banana is yellow.', sFa:'موز زرد است.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W045', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'MILK', fa:'شیر', emoji:'🥛', sEn:'Drink your milk.', sFa:'شیرت را بنوش.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W046', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'WATER', fa:'آب', emoji:'💧', sEn:'I drink clean water.', sFa:'من آب تمیز می‌نوشم.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W047', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'BREAD', fa:'نان', emoji:'🍞', sEn:'I like fresh bread.', sFa:'من نان تازه دوست دارم.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W048', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'EGG', fa:'تخم‌مرغ', emoji:'🥚', sEn:'I eat an egg.', sFa:'من یک تخم‌مرغ می‌خورم.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W049', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'CAKE', fa:'کیک', emoji:'🎂', sEn:'The cake is sweet.', sFa:'کیک شیرین است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W050', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'JUICE', fa:'آبمیوه', emoji:'🧃', sEn:'I like orange juice.', sFa:'من آب پرتقال دوست دارم.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W051', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'ICE CREAM', fa:'بستنی', emoji:'🍦', sEn:'Ice cream is cold.', sFa:'بستنی سرد است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W052', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'RICE', fa:'برنج', emoji:'🍚', sEn:'We eat rice.', sFa:'ما برنج می‌خوریم.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W053', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'SOUP', fa:'سوپ', emoji:'🍲', sEn:'The soup is hot.', sFa:'سوپ داغ است.', char:'آرنوش', ce:'👧', col:'orange' },
+            { id:'W054', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'EAR', fa:'گوش', emoji:'👂', sEn:'Touch your ear.', sFa:'گوشت را لمس کن.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W055', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'ORANGE', fa:'نارنجی / پرتقال', svg:'orangeFruit', fixed:true, sEn:'My favorite color is orange.', sFa:'رنگ مورد علاقه من نارنجی است.', char:'آرنوش', ce:'👧', col:'orange' },
+            { id:'W056', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'NOSE', fa:'بینی', emoji:'👃', sEn:'Touch your nose.', sFa:'بینی‌ات را لمس کن.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W057', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'MOUTH', fa:'دهان', emoji:'👄', sEn:'Open your mouth.', sFa:'دهانت را باز کن.', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'W058', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'HAND', fa:'دست', emoji:'✋', sEn:'Wash your hand.', sFa:'دستت را بشوی.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W059', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'FINGER', fa:'انگشت', emoji:'☝️', sEn:'Show me one finger.', sFa:'یک انگشت به من نشان بده.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W060', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'LEG', fa:'پا / ساق پا', emoji:'🦵', sEn:'I can hop on one leg.', sFa:'می‌توانم روی یک پا لی‌لی کنم.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W061', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'FOOT', fa:'پا (مفرد)', emoji:'🦶', sEn:'Tap your foot.', sFa:'پایت را به زمین بزن.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W062', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'FEET', fa:'پاها (جمع)', emoji:'👣', sEn:'Stomp your feet.', sFa:'پاهایت را بکوب زمین.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W063', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'ARM', fa:'بازو', emoji:'💪', sEn:'Raise your arm.', sFa:'بازویت را بالا ببر.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W064', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'SHOULDER', fa:'شانه', emoji:'🤷', sEn:'Touch your shoulder.', sFa:'شانه‌ات را لمس کن.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W065', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'HEAD', fa:'سر', emoji:'🙂', sEn:'Touch your head.', sFa:'سرت را لمس کن.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W066', cat:'body_food', catFa:'بدن، لباس و غذاها', en:'FACE', fa:'صورت', emoji:'😊', sEn:'Wash your face.', sFa:'صورتت را بشوی.', char:'آرنوش', ce:'👧', col:'pink' },
+
+            // --- GROUP 3: ANIMALS, TOYS, ACTIONS & NATURE (W067–W096) ---
+            { id:'W067', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'TOOTH', fa:'دندان (مفرد)', emoji:'🦷', sEn:'I have a white tooth.', sFa:'من یک دندان سفید دارم.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W068', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'TEETH', fa:'دندان‌ها (جمع)', emoji:'😁', sEn:'Brush your teeth.', sFa:'دندان‌هایت را مسواک بزن.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W069', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'HAIR', fa:'مو', emoji:'💇‍♀️', sEn:'Comb your hair.', sFa:'موهایت را شانه کن.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W070', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'TONGUE', fa:'زبان', emoji:'😛', sEn:'Show your tongue.', sFa:'زبانت را نشان بده.', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'W071', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'EYE', fa:'چشم', emoji:'👁️', sEn:'Close your eye.', sFa:'چشمت را ببند.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W072', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'CAT', fa:'گربه', emoji:'🐱', sEn:'The cat is cute.', sFa:'گربه بامزه است.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W073', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'DOG', fa:'سگ', emoji:'🐶', sEn:'The dog can run.', sFa:'سگ می‌تواند بدود.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W074', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'BIRD', fa:'پرنده', emoji:'🐦', sEn:'The bird can fly.', sFa:'پرنده می‌تواند پرواز کند.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W075', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'FISH', fa:'ماهی', emoji:'🐟', sEn:'The fish can swim.', sFa:'ماهی می‌تواند شنا کند.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W076', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'BEAR', fa:'خرس', emoji:'🐻', sEn:'The bear is brown.', sFa:'خرس قهوه‌ای است.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W077', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'TOY', fa:'اسباب‌بازی', emoji:'🧸', sEn:'This is my toy.', sFa:'این اسباب‌بازی من است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W078', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'BALL', fa:'توپ', emoji:'⚽', sEn:'Roll the ball.', sFa:'توپ را بغلتان.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W079', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'CAR', fa:'ماشین', emoji:'🚗', sEn:'The car is fast.', sFa:'ماشین تند است.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W080', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'SUN', fa:'خورشید', emoji:'☀️', sEn:'The sun is yellow.', sFa:'خورشید زرد است.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W081', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'STAR', fa:'ستاره', emoji:'⭐', sEn:'The star is bright.', sFa:'ستاره درخشان است.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W082', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'TREE', fa:'درخت', emoji:'🌳', sEn:'The tree is tall.', sFa:'درخت بلند است.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W083', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'FLOWER', fa:'گل', emoji:'🌸', sEn:'The flower is pink.', sFa:'گل صورتی است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W084', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'RUN', fa:'دویدن', emoji:'🏃', sEn:'Run fast!', sFa:'تند بدو!', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W085', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'JUMP', fa:'پریدن', emoji:'🤸', sEn:'Jump high!', sFa:'بلند بپر!', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W086', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'FLY', fa:'پرواز کردن', emoji:'🦋', sEn:'Birds fly in the sky.', sFa:'پرنده‌ها در آسمان پرواز می‌کنند.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W087', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'SWIM', fa:'شنا کردن', emoji:'🏊', sEn:'I like to swim.', sFa:'من شنا کردن را دوست دارم.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W088', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'WALK', fa:'راه رفتن', emoji:'🚶', sEn:'Let us walk.', sFa:'بیایید راه برویم.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W089', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'EAT', fa:'خوردن', emoji:'🍽️', sEn:'Time to eat.', sFa:'وقت غذا خوردن است.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W090', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'SLEEP', fa:'خوابیدن', emoji:'😴', sEn:'Time to sleep.', sFa:'وقت خوابیدن است.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'W091', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'SIT', fa:'نشستن', emoji:'🪑', sEn:'Sit down please.', sFa:'لطفاً بنشین.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W092', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'STAND', fa:'ایستادن', emoji:'🧍', sEn:'Stand up please.', sFa:'لطفاً بلند شو.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W093', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'CLAP', fa:'دست زدن', emoji:'👏', sEn:'Clap your hands.', sFa:'دست بزن.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W094', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'TOUCH', fa:'لمس کردن', emoji:'👉', sEn:'Touch your nose.', sFa:'بینی‌ات را لمس کن.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W095', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'STOP', fa:'ایست / توقف', emoji:'🛑', sEn:'Stop right there!', sFa:'همان‌جا بایست!', char:'آرنوش', ce:'👧', col:'orange' },
+            { id:'W096', cat:'animals_toys', catFa:'اسباب‌بازی، حیوانات و طبیعت', en:'GO', fa:'برو', emoji:'🟢', sEn:'Ready, set, go!', sFa:'آماده، حرکت!', char:'آرنیک', ce:'👦', col:'emerald' },
+
+            // --- GROUP 4: ADJECTIVES, COLORS & FEELINGS (W097–W120) ---
+            { id:'W097', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'OPEN', fa:'باز کردن', emoji:'📂', sEn:'Open the box.', sFa:'جعبه را باز کن.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W098', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'CLOSE', fa:'بستن', emoji:'📕', sEn:'Close the book.', sFa:'کتاب را ببند.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W099', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'BRUSH', fa:'مسواک زدن', emoji:'🪥', sEn:'Brush your teeth.', sFa:'دندان‌هایت را مسواک بزن.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W100', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'WASH', fa:'شستن', emoji:'🧼', sEn:'Wash your hands.', sFa:'دست‌هایت را بشوی.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W101', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'WAKE UP', fa:'بیدار شدن', emoji:'⏰', sEn:'Wake up, it is morning!', sFa:'بیدار شو، صبح شده است!', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W102', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'CUTE', fa:'بامزه / ناز', emoji:'🥰', sEn:'The puppy is cute.', sFa:'توله‌سگ بامزه است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W103', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'SWEET', fa:'شیرین', emoji:'🍭', sEn:'The candy is sweet.', sFa:'آبنبات شیرین است.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W104', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'FAST', fa:'تند / سریع', emoji:'🚀', sEn:'The rocket is fast.', sFa:'موشک سریع است.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W105', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'SLOW', fa:'آهسته / کند', emoji:'🐢', sEn:'The turtle is slow.', sFa:'لاک‌پشت آهسته است.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W106', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'WET', fa:'خیس', svg:'wetToy', fixed:true, sEn:'The toy is wet.', sFa:'اسباب‌بازی خیس است.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W107', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'DRY', fa:'خشک', emoji:'☀️', sEn:'The towel is dry.', sFa:'حوله خشک است.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W108', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'BIG', fa:'بزرگ', emoji:'🐘', sEn:'The elephant is big.', sFa:'فیل بزرگ است.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W109', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'SMALL', fa:'کوچک', emoji:'🐜', sEn:'The ant is small.', sFa:'مورچه کوچک است.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W110', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'HOT', fa:'داغ / گرم', emoji:'🔥', sEn:'The tea is hot.', sFa:'چای داغ است.', char:'آرنوش', ce:'👧', col:'orange' },
+            { id:'W111', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'COLD', fa:'سرد', emoji:'🧊', sEn:'The snow is cold.', sFa:'برف سرد است.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W112', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'HAPPY', fa:'خوشحال', emoji:'😄', sEn:'I am happy.', sFa:'من خوشحال هستم.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'W113', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'SAD', fa:'ناراحت', svg:'sadFace', fixed:true, sEn:'I am sad.', sFa:'من ناراحت هستم.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W114', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'COLOR', fa:'رنگ', svg:'colorPalette', fixed:true, sEn:'What color is it?', sFa:'چه رنگی است؟', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W115', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'FAVORITE', fa:'مورد علاقه', emoji:'🌟', sEn:'What is your favorite color?', sFa:'رنگ مورد علاقه تو چیست؟', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W116', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'YELLOW', fa:'زرد', emoji:'⭐', sEn:'The star is yellow.', sFa:'ستاره زرد است.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'W117', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'BROWN', fa:'قهوه‌ای', emoji:'🧸', sEn:'The bear is brown.', sFa:'خرس قهوه‌ای است.', char:'آرنیک', ce:'👦', col:'orange' },
+            { id:'W118', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'BLACK', fa:'سیاه', emoji:'🐈‍⬛', sEn:'The cat is black.', sFa:'گربه سیاه است.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'W119', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'WHITE', fa:'سفید', emoji:'☁️', sEn:'The cloud is white.', sFa:'ابر سفید است.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W120', cat:'adj_colors', catFa:'صفت‌ها، رنگ‌ها و احساسات', en:'PINK', fa:'صورتی', emoji:'🌸', sEn:'My dress is pink.', sFa:'لباس من صورتی است.', char:'آرنوش', ce:'👧', col:'pink' },
+
+            // --- GROUP 5: POSITIONS & DIRECTIONS (W121–W130) ---
+            { id:'W121', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'HERE', fa:'اینجا', svg:'hereSpot', sEn:'Come here.', sFa:'بیا اینجا.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'W122', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'THERE', fa:'آنجا', svg:'thereTree', sEn:'Look over there.', sFa:'آنجا را نگاه کن.', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'W123', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'BEHIND', fa:'پشت', svg:'behindChair', sEn:'She is behind the chair.', sFa:'او پشت صندلی است.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'W124', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'NEXT TO', fa:'کنار', svg:'nextTo', sEn:'Arnik is next to Arnoosh.', sFa:'آرنیک کنار آرنوش است.', char:'آرنوش و آرنیک', ce:'👧👦', col:'amber' },
+            { id:'W125', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'IN', fa:'داخل', svg:'inBox', sEn:'My toy is in the box.', sFa:'اسباب‌بازی من داخل جعبه است.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'W126', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'OUT', fa:'بیرون', svg:'outBox', sEn:'Go out to play.', sFa:'برای بازی بیرون برو.', char:'آرنوش', ce:'👧', col:'orange' },
+            { id:'W127', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'UP', fa:'بالا', svg:'lookUp', sEn:'Look up.', sFa:'بالا را نگاه کن.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'W128', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'DOWN', fa:'پایین', svg:'lookDown', sEn:'Look down.', sFa:'پایین را نگاه کن.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'W129', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'ON', fa:'روی', svg:'onTable', sEn:'My toy is on the table.', sFa:'اسباب‌بازی من روی میز است.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'W130', cat:'positions', catFa:'موقعیت‌ها و جهت‌ها', en:'UNDER', fa:'زیر', svg:'underTable', sEn:'The ball is under the table.', sFa:'توپ زیر میز است.', char:'آرنوش', ce:'👧', col:'amber' },
+
+            // --- GROUP 6: 54 INDEPENDENT CONVERSATION & SENTENCE CARDS (SHEETS 1–9) ---
+            // Sheet 1
+            { id:'S01', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۱)', en:'Show me.', fa:'به من نشان بده.', emoji:'👉', sEn:'Show me.', sFa:'نکته تمرین: یک وسیله را انتخاب کن و بگو Show me!', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'S02', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۱)', en:'Give me.', fa:'به من بده.', emoji:'🤲', sEn:'Give me.', sFa:'نکته تمرین: هنگام گرفتن اسباب‌بازی با لبخند بگو Give me, please!', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'S03', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۱)', en:'Take the ball.', fa:'توپ را بردار.', emoji:'⚽', sEn:'Take the ball.', sFa:'نکته تمرین: توپ را به سمت کودک بینداز و با هم تمرین کنید.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'S04', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۱)', en:'Take the ball and give it to me.', fa:'توپ را بردار و به من بده.', emoji:'🤝', sEn:'Take the ball and give it to me.', sFa:'نکته تمرین: یک بازی دوتایی عالی برای یادگیری دو دستور پشت سر هم!', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'S05', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۱)', en:'Find the ball.', fa:'توپ را پیدا کن.', emoji:'🔍', sEn:'Find the ball.', sFa:'نکته تمرین: توپ را پشت کوسن قایم کن تا کودک پیدا کند.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'S06', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۱)', en:'Find the toy.', fa:'اسباب‌بازی را پیدا کن.', emoji:'🧸', sEn:'Find the toy.', sFa:'نکته تمرین: عروسک را داخل یا کنار جعبه بگذار و بازی کنید.', char:'آرنوش', ce:'👧', col:'orange' },
+            // Sheet 2
+            { id:'S07', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۲)', en:'Draw the bag.', fa:'کیف را نقاشی کن.', emoji:'🎒', sEn:'Draw the bag.', sFa:'نکته تمرین: با مداد یک کیف ساده بکش و رنگ کن.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'S08', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۲)', en:'Draw the ball.', fa:'توپ را نقاشی کن.', emoji:'🖍️', sEn:'Draw the ball.', sFa:'نکته تمرین: یک دایره بکش و توپ رنگارنگ درست کن!', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'S09', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۲)', en:'Catch the ball.', fa:'توپ را بگیر.', emoji:'🙌', sEn:'Catch the ball.', sFa:'نکته تمرین: توپ را آرام پرتاب کن تا کودک آن را بگیرد.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'S10', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۲)', en:'Roll the ball.', fa:'توپ را بغلتان.', emoji:'🎳', sEn:'Roll the ball.', sFa:'نکته تمرین: روی زمین بنشینید و توپ را به سمت هم بغلتانید.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'S11', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۲)', en:'The toy is wet.', fa:'اسباب‌بازی خیس است.', svg:'wetToy', sEn:'The toy is wet.', sFa:'نکته تمرین: بعد از شستن اسباب‌بازی این جمله را با کودک تکرار کن.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'S12', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۲)', en:'Dry the toy.', fa:'اسباب‌بازی را خشک کن.', emoji:'🧻', sEn:'Dry the toy.', sFa:'نکته تمرین: با یک حوله خشک اسباب‌بازی را خشک کنید.', char:'آرنوش', ce:'👧', col:'orange' },
+            // Sheet 3
+            { id:'S13', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۳)', en:'Put on your socks.', fa:'جوراب‌هایت را بپوش.', emoji:'🧦', sEn:'Put on your socks.', sFa:'نکته تمرین: هر روز صبح موقع پوشیدن جوراب این جمله را بگو.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'S14', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۳)', en:'Put on your shoes.', fa:'کفش‌هایت را بپوش.', emoji:'👟', sEn:'Put on your shoes.', sFa:'نکته تمرین: قبل از بیرون رفتن از خانه با هم تمرین کنید.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'S15', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۳)', en:'Sit down.', fa:'بنشین.', emoji:'🪑', sEn:'Sit down.', sFa:'نکته تمرین: یک بازی بامزه مثل «پاشو/بشین» با این کارت انجام دهید.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'S16', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۳)', en:'Stand up.', fa:'بلند شو.', emoji:'🧍', sEn:'Stand up.', sFa:'نکته تمرین: همراه با Sit down به‌صورت پشت سر هم بازی کنید.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'S17', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۳)', en:'Open.', fa:'باز کن.', emoji:'📦', sEn:'Open.', sFa:'نکته تمرین: موقع باز کردن جعبه، کتاب یا در بگویید Open!', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'S18', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۳)', en:'Close.', fa:'ببند.', emoji:'📕', sEn:'Close.', sFa:'نکته تمرین: هنگام بستن کتاب یا در بگویید Close!', char:'آرنوش', ce:'👧', col:'orange' },
+            // Sheet 4
+            { id:'S19', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۴)', en:'Finish.', fa:'تمام کن / پایان بده.', emoji:'🏁', sEn:'Finish.', sFa:'نکته تمرین: وقتی پازل یا نقاشی تمام شد بگویید Finish!', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'S20', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۴)', en:'Hello!', fa:'سلام!', emoji:'👋', sEn:'Hello!', sFa:'نکته تمرین: با دست تکان دادن و لبخند به هم سلام کنید.', char:'آرنوش و آرنیک', ce:'👧👦', col:'pink' },
+            { id:'S21', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۴)', en:'Goodbye!', fa:'خداحافظ!', emoji:'🙋‍♀️', sEn:'Goodbye!', sFa:'نکته تمرین: موقع رفتن به مدرسه یا پارک دست تکان بدهید.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'S22', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۴)', en:"What's your name?", fa:'اسم تو چیست؟', emoji:'❓', sEn:"What's your name?", sFa:'نکته تمرین: با عروسک‌ها نقش بازی کنید و اسمشان را بپرسید.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'S23', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۴)', en:'My name is Arnoosh.', fa:'اسم من آرنوش است.', emoji:'👧', sEn:'My name is Arnoosh.', sFa:'نکته تمرین: با اعتماد به نفس دست روی سینه بگذار و بگو!', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'S24', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۴)', en:'My name is Arnik.', fa:'اسم من آرنیک است.', emoji:'👦', sEn:'My name is Arnik.', sFa:'نکته تمرین: آرنیک با صدای بلند خودش را معرفی کند!', char:'آرنیک', ce:'👦', col:'orange' },
+            // Sheet 5
+            { id:'S25', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۵)', en:'How are you?', fa:'حال تو چطور است؟', emoji:'😊', sEn:'How are you?', sFa:'نکته تمرین: هر روز صبح با احوال‌پرسی انگلیسی شروع کنید.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'S26', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۵)', en:"I'm fine, thank you!", fa:'خوبم، ممنون!', emoji:'👍', sEn:"I'm fine, thank you!", sFa:'نکته تمرین: پاسخ کامل به سؤال How are you?', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'S27', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۵)', en:'I am seven years old.', fa:'من هفت سالم است.', emoji:'7️⃣', sEn:'I am seven years old.', sFa:'نکته تمرین: با انگشتان دست عدد ۷ را نشان بده.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'S28', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۵)', en:'I am four years old.', fa:'من چهار سالم است.', emoji:'4️⃣', sEn:'I am four years old.', sFa:'نکته تمرین: با انگشتان دست عدد ۴ را نشان بده.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'S29', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۵)', en:'We are siblings.', fa:'ما خواهر و برادر هستیم.', emoji:'👧👦', sEn:'We are siblings.', sFa:'نکته تمرین: آرنوش و آرنیک دست هم را بگیرند و با هم بگویند!', char:'آرنوش و آرنیک', ce:'👧👦', col:'purple' },
+            { id:'S30', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۵)', en:'Nice to meet you!', fa:'از آشنایی با شما خوشوقتم!', emoji:'🤝', sEn:'Nice to meet you!', sFa:'نکته تمرین: یک عبارت مودبانه عالی برای معرفی خود.', char:'آرنوش و آرنیک', ce:'👧👦', col:'orange' },
+            // Sheet 6
+            { id:'S31', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۶)', en:'Where is your school?', fa:'مدرسه تو کجاست؟', emoji:'🏫', sEn:'Where is your school?', sFa:'نکته تمرین: در مسیر مدرسه این سؤال را بپرسید و اشاره کنید.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'S32', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۶)', en:'This is my school.', fa:'این مدرسه من است.', emoji:'🏫', sEn:'This is my school.', sFa:'نکته تمرین: با دست به ساختمان مدرسه یا تصویر آن اشاره کن.', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'S33', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۶)', en:'Where is your home?', fa:'خانه تو کجاست؟', emoji:'🏠', sEn:'Where is your home?', sFa:'نکته تمرین: یک بازی پیدا کردن مسیر خانه روی نقاشی.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'S34', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۶)', en:'This is my home.', fa:'این خانه من است.', emoji:'🏡', sEn:'This is my home.', sFa:'نکته تمرین: نقاشی خانه خودتان را بکشید و معرفی کنید.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'S35', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۶)', en:'I love my school.', fa:'من مدرسه خود را دوست دارم.', emoji:'💖', sEn:'I love my school.', sFa:'نکته تمرین: جمله مثبت برای علاقه‌مندی به یادگیری.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'S36', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۶)', en:'I love my home.', fa:'من خانه خود را دوست دارم.', emoji:'🥰', sEn:'I love my home.', sFa:'نکته تمرین: حس خوب و امنیت خانه را با این جمله بیان کنید.', char:'آرنیک', ce:'👦', col:'orange' },
+            // Sheet 7
+            { id:'S37', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۷)', en:'What do you like?', fa:'چه چیزی دوست داری؟', emoji:'🤔', sEn:'What do you like?', sFa:'نکته تمرین: یک سؤال عالی برای صحبت درباره میوه‌ها و اسباب‌بازی‌ها.', char:'آرنوش', ce:'👧', col:'sky' },
+            { id:'S38', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۷)', en:'I like toys.', fa:'من اسباب‌بازی دوست دارم.', emoji:'🧸', sEn:'I like toys.', sFa:'نکته تمرین: اسباب‌بازی مورد علاقه‌ات را نشان بده و بگو!', char:'آرنیک', ce:'👦', col:'pink' },
+            { id:'S39', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۷)', en:'Do you like cats?', fa:'آیا گربه دوست داری؟', emoji:'🐱', sEn:'Do you like cats?', sFa:'نکته تمرین: با Yes, I do یا No, I don\'t جواب بده.', char:'آرنوش', ce:'👧', col:'emerald' },
+            { id:'S40', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۷)', en:'Yes, I do.', fa:'بله، دوست دارم.', emoji:'👍', sEn:'Yes, I do.', sFa:'نکته تمرین: با لبخند و تکان دادن سر به نشانه تأیید بگو.', char:'آرنیک', ce:'👦', col:'amber' },
+            { id:'S41', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۷)', en:'Do you like dogs?', fa:'آیا سگ دوست داری؟', emoji:'🐶', sEn:'Do you like dogs?', sFa:'نکته تمرین: سؤال و جواب را با حیوانات مختلف تکرار کنید.', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'S42', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۷)', en:"No, I don't.", fa:'نه، دوست ندارم.', emoji:'🙅', sEn:"No, I don't.", sFa:'نکته تمرین: پاسخ مودبانه منفی به سؤال‌های Do you like...?', char:'آرنیک', ce:'👦', col:'orange' },
+            // Sheet 8
+            { id:'S43', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۸)', en:'What is this?', fa:'این چیست؟', emoji:'❓', sEn:'What is this?', sFa:'نکته تمرین: به یک وسیله نزدیک اشاره کن و بپرس.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'S44', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۸)', en:'It is a book.', fa:'این یک کتاب است.', emoji:'📖', sEn:'It is a book.', sFa:'نکته تمرین: کتاب را بردار و با افتخار بگو It is a book!', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'S45', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۸)', en:'What are these?', fa:'این‌ها چه هستند؟', emoji:'🤷‍♂️', sEn:'What are these?', sFa:'نکته تمرین: برای چند وسیله جمع از این سؤال استفاده می‌کنیم.', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'S46', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۸)', en:'They are apples.', fa:'آن‌ها سیب هستند.', emoji:'🍎', sEn:'They are apples.', sFa:'نکته تمرین: دو یا چند سیب را بشمارید و بگویید!', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'S47', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۸)', en:'Where is it?', fa:'کجاست؟', emoji:'🔎', sEn:'Where is it?', sFa:'نکته تمرین: با کارت‌های موقعیت‌ها (IN, ON, UNDER) ترکیب کنید!', char:'آرنوش', ce:'👧', col:'purple' },
+            { id:'S48', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۸)', en:'Thank you so much!', fa:'خیلی ممنون!', emoji:'💐', sEn:'Thank you so much!', sFa:'نکته تمرین: قدردانی صمیمانه در پایان هر بازی.', char:'آرنیک', ce:'👦', col:'orange' },
+            // Sheet 9
+            { id:'S49', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۹)', en:'Water the plant.', fa:'گیاه را آب بده.', emoji:'🪴', sEn:'Water the plant.', sFa:'نکته تمرین: یک آبپاش کوچک به کودک بدهید و تمرین کنید.', char:'آرنیک', ce:'👦', col:'sky' },
+            { id:'S50', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۹)', en:'Build with blocks.', fa:'با بلوک‌ها بساز.', emoji:'🧱', sEn:'Build with blocks.', sFa:'نکته تمرین: با لگو یا بلوک‌های رنگی برج بسازید.', char:'آرنوش', ce:'👧', col:'pink' },
+            { id:'S51', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۹)', en:'Fly the kite.', fa:'بادبادک را هوا کن.', emoji:'🪁', sEn:'Fly the kite.', sFa:'نکته تمرین: یک جمله شاد برای روزهای بادی در پارک!', char:'آرنیک', ce:'👦', col:'emerald' },
+            { id:'S52', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۹)', en:'Swing on the swing.', fa:'روی تاب تاب بخور.', emoji:'🎢', sEn:'Swing on the swing.', sFa:'نکته تمرین: هنگام بازی در پارک با ریتم تکرار کنید.', char:'آرنوش', ce:'👧', col:'amber' },
+            { id:'S53', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۹)', en:'Do the puzzle.', fa:'پازل را حل کن.', emoji:'🧩', sEn:'Do the puzzle.', sFa:'نکته تمرین: با همکاری هم یک پازل ساده را کامل کنید.', char:'آرنیک', ce:'👦', col:'purple' },
+            { id:'S54', isSentence:true, cat:'sentences', catFa:'جملات مستقل (برگه ۹)', en:'Run and jump.', fa:'بدو و بپر.', emoji:'🏃‍♂️', sEn:'Run and jump.', sFa:'نکته تمرین: یک تمرین حرکتی پرانرژی برای یادگیری فعل‌ها!', char:'آرنوش', ce:'👧', col:'orange' }
+        ];
+
+        const COLOR_THEMES = {
+            sky:     { front: 'from-sky-100 via-white to-blue-50 border-sky-300', badge: 'text-sky-700', word: 'text-sky-700' },
+            pink:    { front: 'from-pink-100 via-white to-rose-50 border-pink-300', badge: 'text-pink-700', word: 'text-pink-600' },
+            emerald: { front: 'from-emerald-100 via-white to-teal-50 border-emerald-300', badge: 'text-emerald-700', word: 'text-emerald-700' },
+            amber:   { front: 'from-amber-100 via-white to-yellow-50 border-amber-300', badge: 'text-amber-700', word: 'text-amber-600' },
+            purple:  { front: 'from-purple-100 via-white to-violet-50 border-purple-300', badge: 'text-purple-700', word: 'text-purple-700' },
+            orange:  { front: 'from-orange-100 via-white to-amber-50 border-orange-300', badge: 'text-orange-700', word: 'text-orange-600' }
+        };
+
+        // ============================================================
+        // 3. State & LocalStorage Persistence
+        // ============================================================
+        const FAV_KEY = 'arnoosh_arnik_184_favs';
+        const IDX_KEY = 'arnoosh_arnik_184_last_idx';
+        let currentTab = 'all';
+        let searchQuery = '';
+        let globalSlowMode = false;
+        let deck = [...FLASHCARDS];
+        let currentIndex = 0;
+        let favorites = loadFavorites();
+
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(FAV_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+            } catch (e) {}
+            document.getElementById('fav-count-badge').textContent = favorites.length;
+            document.getElementById('fav-count-header').textContent = favorites.length;
+        }
+
+        function saveLastIndex() {
+            try {
+                if (currentTab === 'all' && !searchQuery) {
+                    localStorage.setItem(IDX_KEY, String(currentIndex));
+                }
+            } catch (e) {}
+        }
+
+        function loadLastIndex() {
+            try {
+                const v = parseInt(localStorage.getItem(IDX_KEY) || '0', 10);
+                return Number.isFinite(v) && v >= 0 && v < FLASHCARDS.length ? v : 0;
+            } catch (e) {
+                return 0;
+            }
+        }
+
+        // ============================================================
+        // 4. Web Speech API Audio
+        // ============================================================
+        function speakEnglish(text, rateOverride = null) {
+            if (!('speechSynthesis' in window)) {
+                showToast('مرورگر شما از پخش صوتی پشتیبانی نمی‌کند');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = rateOverride !== null ? rateOverride : (globalSlowMode ? 0.6 : 0.9);
+            utterance.pitch = 1.05;
+            const voices = window.speechSynthesis.getVoices();
+            const preferred = voices.find(v => v.lang.startsWith('en-US')) ||
+                              voices.find(v => v.lang.startsWith('en-GB')) ||
+                              voices.find(v => v.lang.startsWith('en'));
+            if (preferred) utterance.voice = preferred;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+            }, 1800);
+        }
+
+        // ============================================================
+        // 5. Filtering, Highlighting & Rendering
+        // ============================================================
+        function getFilteredCards() {
+            let list = currentTab === 'all' ? [...FLASHCARDS]
+                : currentTab === 'favorites' ? FLASHCARDS.filter(c => favorites.includes(c.id))
+                : FLASHCARDS.filter(c => c.cat === currentTab);
+
+            if (searchQuery.trim()) {
+                const q = searchQuery.trim().toLowerCase();
+                list = list.filter(c =>
+                    c.id.toLowerCase().includes(q) ||
+                    c.en.toLowerCase().includes(q) ||
+                    c.fa.toLowerCase().includes(q) ||
+                    c.sEn.toLowerCase().includes(q) ||
+                    c.sFa.toLowerCase().includes(q)
+                );
+            }
+            return list;
+        }
+
+        function getTabLabel(tab) {
+            const labels = {
+                all: 'همه کارت‌ها',
+                basics: 'پایه، خانواده و خانه',
+                body_food: 'بدن، لباس و غذاها',
+                animals_toys: 'اسباب‌بازی، حیوانات و طبیعت',
+                adj_colors: 'صفت‌ها، رنگ‌ها و احساسات',
+                positions: 'موقعیت‌ها و جهت‌ها',
+                sentences: 'جملات و مکالمات مستقل',
+                favorites: 'ستاره‌دارها'
+            };
+            return labels[tab] || 'همه کارت‌ها';
+        }
+
+        function highlightTarget(sentence, target) {
+            const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`\\b(${escaped})\\b`, 'i');
+            return sentence.replace(regex, '<span class="highlight-word">$1</span>');
+        }
+
+        function buildVisualMarkup(card) {
+            if (card.svg && SVGS[card.svg]) {
+                return SVGS[card.svg];
+            }
+            return `<div class="emoji-badge-stage">${card.emoji || '⭐'}</div>`;
+        }
+
+        function switchTab(tab, resetIdx = true) {
+            currentTab = tab;
+            deck = getFilteredCards();
+            if (resetIdx) currentIndex = 0;
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const isActive = btn.dataset.tab === tab;
+                const activeCls = tab === 'favorites' ? 'bg-amber-500 text-white border-amber-500'
+                    : tab === 'positions' ? 'bg-sky-500 text-white border-sky-500'
+                    : tab === 'sentences' ? 'bg-teal-500 text-white border-teal-500'
+                    : tab === 'adj_colors' ? 'bg-pink-500 text-white border-pink-500'
+                    : 'bg-purple-500 text-white border-purple-500';
+                btn.className = 'tab-btn btn-press shrink-0 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold shadow-sm border-2 transition-all ' +
+                    (isActive ? activeCls : (btn.dataset.tab === 'favorites' ? 'bg-white text-amber-600 border-amber-200' : 'bg-white text-slate-600 border-slate-200'));
+            });
+
+            document.getElementById('category-label').textContent = getTabLabel(tab);
+            document.getElementById('card-inner').classList.remove('is-flipped');
+            renderCard();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            switchTab('all', true);
+        }
+
+        function renderCard() {
+            const stage = document.getElementById('card-stage');
+            const emptyState = document.getElementById('empty-state');
+            const counter = document.getElementById('card-counter');
+            const progressBar = document.getElementById('progress-bar');
+
+            if (deck.length === 0) {
+                stage.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                counter.textContent = 'کارت ۰ از ۰';
+                progressBar.style.width = '0%';
+                return;
+            }
+
+            stage.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            if (currentIndex >= deck.length) currentIndex = 0;
+            const card = deck[currentIndex];
+            const theme = COLOR_THEMES[card.col] || COLOR_THEMES.sky;
+            const visualMarkup = buildVisualMarkup(card);
+
+            counter.textContent = `کارت ${currentIndex + 1} از ${deck.length}`;
+            progressBar.style.width = `${Math.max(1, Math.round(((currentIndex + 1) / deck.length) * 100))}%`;
+            saveLastIndex();
+
+            // Front Face
+            document.getElementById('card-front').className = `card-face bg-gradient-to-br border-4 ${theme.front}`;
+            document.getElementById('front-id-badge').textContent = card.id;
+            document.getElementById('front-cat-badge').textContent = card.catFa;
+            document.getElementById('front-cat-badge').className = `text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/90 shadow-sm ${theme.badge}`;
+            document.getElementById('front-fixed-badge').classList.toggle('hidden', !card.fixed);
+            document.getElementById('front-visual-container').innerHTML = visualMarkup;
+
+            const frontEnEl = document.getElementById('front-en');
+            frontEnEl.textContent = card.en;
+            frontEnEl.className = `font-en font-bold tracking-wide leading-tight mb-1 ${card.en.length > 18 ? 'text-xl sm:text-2xl' : card.en.length > 10 ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'} ${theme.word}`;
+            document.getElementById('front-fa').textContent = card.fa;
+
+            // Back Face
+            document.getElementById('back-id-badge').textContent = card.id;
+            document.getElementById('char-emoji').textContent = card.ce;
+            document.getElementById('char-name').textContent = card.char;
+            document.getElementById('back-visual-container').innerHTML = visualMarkup;
+            document.getElementById('back-title-hint').classList.toggle('hidden', !card.isSentence);
+
+            const backEnEl = document.getElementById('back-sentence-en');
+            if (card.isSentence) {
+                backEnEl.textContent = card.sEn;
+            } else {
+                backEnEl.innerHTML = highlightTarget(card.sEn, card.en);
+            }
+            document.getElementById('back-sentence-fa').textContent = card.sFa;
+
+            // Stars
+            const isFav = favorites.includes(card.id);
+            document.querySelectorAll('.fav-toggle-btn').forEach(btn => {
+                btn.textContent = isFav ? '⭐' : '🤍';
+            });
+        }
+
+        function toggleFlip() {
+            if (!deck.length) return;
+            document.getElementById('card-inner').classList.toggle('is-flipped');
+        }
+
+        function nextCard() {
+            if (!deck.length) return;
+            document.getElementById('card-inner').classList.remove('is-flipped');
+            currentIndex = (currentIndex + 1) % deck.length;
+            setTimeout(renderCard, 110);
+        }
+
+        function prevCard() {
+            if (!deck.length) return;
+            document.getElementById('card-inner').classList.remove('is-flipped');
+            currentIndex = (currentIndex - 1 + deck.length) % deck.length;
+            setTimeout(renderCard, 110);
+        }
+
+        function shuffleDeck() {
+            if (deck.length < 2) return;
+            document.getElementById('card-inner').classList.remove('is-flipped');
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+            currentIndex = 0;
+            renderCard();
+            showToast('کارت‌ها به‌صورت تصادفی چیده شدند! 🔀');
+        }
+
+        function toggleFavorite(e) {
+            e.stopPropagation();
+            if (!deck.length) return;
+            const card = deck[currentIndex];
+            const idx = favorites.indexOf(card.id);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast('از ستاره‌دارها حذف شد');
+            } else {
+                favorites.push(card.id);
+                showToast('به ستاره‌دارها اضافه شد! ⭐');
+            }
+            saveFavorites();
+
+            if (currentTab === 'favorites') {
+                deck = getFilteredCards();
+                if (currentIndex >= deck.length) currentIndex = Math.max(0, deck.length - 1);
+            }
+            renderCard();
+        }
+
+        // Event Listeners
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab, true));
+        });
+        document.getElementById('quick-fav-btn').addEventListener('click', () => switchTab('favorites', true));
+
+        document.getElementById('speed-toggle-btn').addEventListener('click', () => {
+            globalSlowMode = !globalSlowMode;
+            document.getElementById('speed-icon').textContent = globalSlowMode ? '🐢' : '🔊';
+            document.getElementById('speed-label').textContent = globalSlowMode ? 'سرعت: آهسته' : 'سرعت: عادی';
+            showToast(globalSlowMode ? 'حالت پخش آهسته فعال شد 🐢' : 'حالت پخش عادی فعال شد 🔊');
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            deck = getFilteredCards();
+            currentIndex = 0;
+            document.getElementById('card-inner').classList.remove('is-flipped');
+            renderCard();
+        });
+
+        document.getElementById('card-inner').addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            toggleFlip();
+        });
+        document.getElementById('flip-btn').addEventListener('click', toggleFlip);
+        document.getElementById('next-btn').addEventListener('click', nextCard);
+        document.getElementById('prev-btn').addEventListener('click', prevCard);
+        document.getElementById('shuffle-btn').addEventListener('click', shuffleDeck);
+        document.querySelectorAll('.fav-toggle-btn').forEach(btn => {
+            btn.addEventListener('click', toggleFavorite);
+        });
+
+        document.getElementById('speak-front-normal').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (deck[currentIndex]) speakEnglish(deck[currentIndex].en);
+        });
+        document.getElementById('speak-front-slow').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (deck[currentIndex]) speakEnglish(deck[currentIndex].en, 0.58);
+        });
+        document.getElementById('speak-back-normal').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (deck[currentIndex]) speakEnglish(deck[currentIndex].sEn);
+        });
+        document.getElementById('speak-back-slow').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (deck[currentIndex]) speakEnglish(deck[currentIndex].sEn, 0.58);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowLeft') nextCard();
+            if (e.key === 'ArrowRight') prevCard();
+            if (e.key === ' ') {
+                e.preventDefault();
+                toggleFlip();
+            }
+        });
+
+        // Init
+        window.addEventListener('DOMContentLoaded', () => {
+            saveFavorites();
+            currentIndex = loadLastIndex();
+            switchTab('all', false);
+        });
+    </script>
+</body>
+</html>
